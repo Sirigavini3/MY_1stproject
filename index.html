@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroTemp | Premium Weather & Activity Planner</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for premium icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js for data visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Animated background layers matching the weather theme -->
+    <div id="ambient-bg" class="ambient-bg clear-day"></div>
+    <div id="particle-container" class="particle-container"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="logo">
+                <i class="fa-solid fa-wind logo-icon"></i>
+                <h1>AeroTemp</h1>
+            </div>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="city-input" placeholder="Search city..." autocomplete="off">
+                    <button id="clear-search" class="clear-btn hidden"><i class="fa-solid fa-xmark"></i></button>
+                    <div id="suggestions-box" class="suggestions-box hidden"></div>
+                </div>
+                <button id="search-btn" class="action-btn-primary" title="Search Location">
+                    <span>Search</span>
+                </button>
+                <button id="geo-btn" class="action-btn-secondary" title="Use Current Location">
+                    <i class="fa-solid fa-location-crosshairs"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT GRID -->
+        <main class="dashboard-grid">
+            
+            <!-- LEFT COLUMN: CURRENT WEATHER & METRICS -->
+            <section class="card current-weather-card">
+                <div class="location-time">
+                    <h2 id="location-name">Loading...</h2>
+                    <p id="current-date">-- --, ----</p>
+                </div>
+                
+                <div class="weather-primary">
+                    <div class="weather-icon-wrapper">
+                        <i id="weather-main-icon" class="fa-solid fa-sun-cloud animated-icon"></i>
+                    </div>
+                    <div class="temp-condition">
+                        <span id="current-temp" class="temp-display">--°</span>
+                        <span id="weather-description" class="weather-desc">--</span>
+                    </div>
+                </div>
+
+                <div class="weather-metrics-grid">
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-temperature-half"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Feels Like</span>
+                            <span id="feels-like-temp" class="metric-value">--°C</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-droplet"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Humidity</span>
+                            <span id="humidity-val" class="metric-value">--%</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-wind"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Wind Speed</span>
+                            <span id="wind-val" class="metric-value">-- km/h</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-sun"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">UV Index</span>
+                            <span id="uv-val" class="metric-value">--</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-cloud-rain"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Precipitation</span>
+                            <span id="precip-val" class="metric-value">--%</span>
+                        </div>
+                    </div>
+                    <div class="metric-item">
+                        <div class="metric-icon"><i class="fa-solid fa-gauge-simple-high"></i></div>
+                        <div class="metric-info">
+                            <span class="metric-label">Pressure</span>
+                            <span id="pressure-val" class="metric-value">-- hPa</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sun-times-card">
+                    <div class="sun-time">
+                        <i class="fa-solid fa-sunrise sun-icon sunrise"></i>
+                        <div>
+                            <span class="sun-label">Sunrise</span>
+                            <span id="sunrise-time" class="sun-val">--:--</span>
+                        </div>
+                    </div>
+                    <div class="sun-divider"></div>
+                    <div class="sun-time">
+                        <i class="fa-solid fa-sunset sun-icon sunset"></i>
+                        <div>
+                            <span class="sun-label">Sunset</span>
+                            <span id="sunset-time" class="sun-val">--:--</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CENTER/RIGHT COLUMN: ADVISORS & PLANNER -->
+            <div class="middle-column-group">
+                <!-- CLOTHING ADVISOR -->
+                <section class="card advisor-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-shirt"></i> Smart Clothing Advisor</h3>
+                        <span class="advisor-sub">Based on current conditions</span>
+                    </div>
+                    <p id="clothing-summary" class="advisor-summary">Analyzing weather details...</p>
+                    <div class="clothing-grid" id="clothing-items-container">
+                        <!-- Recommendation items will be generated here by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- ACTIVITY PLANNER -->
+                <section class="card activity-card">
+                    <div class="card-header">
+                        <h3><i class="fa-solid fa-person-running"></i> Outdoor Activity Planner</h3>
+                        <span class="advisor-sub">Ideal conditions matching</span>
+                    </div>
+                    <div class="activities-list" id="activities-container">
+                        <!-- Activity checklist items will be generated here by JS -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- FORECAST VISUALIZATION CHART -->
+            <section class="card chart-card full-width-card">
+                <div class="card-header chart-header-row">
+                    <h3><i class="fa-solid fa-chart-line"></i> Hourly Forecast (24 Hours)</h3>
+                    <div class="chart-toggles">
+                        <button id="toggle-temp" class="chart-tab active">Temperature</button>
+                        <button id="toggle-rain" class="chart-tab">Rain Chance</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="hourly-forecast-chart"></canvas>
+                </div>
+            </section>
+
+            <!-- 7-DAY FORECAST -->
+            <section class="card forecast-card full-width-card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-calendar-days"></i> 7-Day Weather Forecast</h3>
+                </div>
+                <div class="forecast-grid" id="weekly-forecast-container">
+                    <!-- 7 Day forecast items will be generated here by JavaScript -->
+                </div>
+            </section>
+        </main>
+        
+        <footer class="app-footer">
+            <p>AeroTemp Dashboard &copy; 2026. Weather data powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo API</a>.</p>
+        </footer>
+    </div>
+
+    <!-- Alert Toast notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Application Script Files -->
+    <script src="weather.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
